@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Pen-drive Bootável</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  background: #111827;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  border: 1px solid #374151;
+}
+
+.header {
+  background: #2563eb;
+  padding: 30px;
+}
+
+.header h1 {
+  font-size: 42px;
+}
+
+.header p {
+  margin-top: 10px;
+  color: #dbeafe;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 25px;
+}
+
+.card {
+  background: #1f2937;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #374151;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.usb-box {
+  background: #000;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #374151;
+  margin-bottom: 20px;
+}
+
+.usb-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.connected {
+  color: #4ade80;
+}
+
+.bar {
+  width: 100%;
+  height: 16px;
+  background: #374151;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.fill {
+  width: 72%;
+  height: 100%;
+  background: #22c55e;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.blue { background: #2563eb; }
+.green { background: #16a34a; }
+.red { background: #dc2626; }
+
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+.step {
+  background: #000;
+  border: 1px solid #374151;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.done {
+  background: rgba(34,197,94,0.2);
+  color: #4ade80;
+}
+
+.progress {
+  background: rgba(250,204,21,0.2);
+  color: #fde047;
+}
+
+.wait {
+  background: rgba(255,255,255,0.1);
+  color: #d1d5db;
+}
+
+.footer {
+  border-top: 1px solid #374151;
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer button {
+  background: white;
+  color: black;
+  padding: 15px 25px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Simulador de Pen-drive Bootável</h1>
+      <p>Interface fictícia inspirada em ferramentas de instalação do Windows.</p>
+    </div><div class="content">
+  <div class="card">
+    <h2>Dispositivo USB</h2>
+
+    <div class="usb-box">
+      <div class="usb-info">
+        <span>Pen-drive Detectado</span>
+        <span class="connected">Conectado</span>
+      </div>
+
+      <div class="bar">
+        <div class="fill"></div>
+      </div>
+
+      <p style="margin-top:10px;color:#9ca3af;">72% de espaço livre</p>
+    </div>
+
+    <div class="buttons">
+      <button class="blue">Selecionar ISO</button>
+      <button class="green">Criar Pen-drive Bootável</button>
+      <button class="red">Formatar USB</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Progresso da Instalação</h2>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Selecionar ISO</h3>
+        <span class="status done">Concluído</span>
+      </div>
+      <p>Imagem ISO carregada com sucesso.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Detectar Pen-drive</h3>
+        <span class="status done">Concluído</span>
+      </div>
+      <p>Dispositivo USB encontrado.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Criar Boot</h3>
+        <span class="status progress">Em andamento</span>
+      </div>
+      <p>Preparando arquivos de inicialização...</p>
+    </div>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Finalizar</h3>
+        <span class="status wait">Aguardando</span>
+      </div>
+      <p>Pronto para instalação do Windows.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>
+    <h3>Windows Installer Simulator</h3>
+    <p style="color:#9ca3af; margin-top:5px;">Projeto visual fictício para estudos de interface.</p>
+  </div>
+
+  <button>Iniciar Simulação</button>
+</div>
+
+  </div>
+</body>
+</html>
+
+---------- Forwarded message ---------
+De: Raphael S.souza <raphaelssouza560@gmail.com>
+Date: seg., 11 de mai. de 2026, 09:10
+Subject: Fwd: Delivery Status Notification (Failure)
+To: <nicolasesestevao133@gmail.com>
+
+
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Pen-drive Bootável</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  background: #111827;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  border: 1px solid #374151;
+}
+
+.header {
+  background: #2563eb;
+  padding: 30px;
+}
+
+.header h1 {
+  font-size: 42px;
+}
+
+.header p {
+  margin-top: 10px;
+  color: #dbeafe;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 25px;
+}
+
+.card {
+  background: #1f2937;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #374151;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.usb-box {
+  background: #000;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #374151;
+  margin-bottom: 20px;
+}
+
+.usb-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.connected {
+  color: #4ade80;
+}
+
+.bar {
+  width: 100%;
+  height: 16px;
+  background: #374151;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.fill {
+  width: 72%;
+  height: 100%;
+  background: #22c55e;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.blue { background: #2563eb; }
+.green { background: #16a34a; }
+.red { background: #dc2626; }
+
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+.step {
+  background: #000;
+  border: 1px solid #374151;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.done {
+  background: rgba(34,197,94,0.2);
+  color: #4ade80;
+}
+
+.progress {
+  background: rgba(250,204,21,0.2);
+  color: #fde047;
+}
+
+.wait {
+  background: rgba(255,255,255,0.1);
+  color: #d1d5db;
+}
+
+.footer {
+  border-top: 1px solid #374151;
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer button {
+  background: white;
+  color: black;
+  padding: 15px 25px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Simulador de Pen-drive Bootável</h1>
+      <p>Interface fictícia inspirada em ferramentas de instalação do Windows.</p>
+    </div><div class="content">
+  <div class="card">
+    <h2>Dispositivo USB</h2>
+
+    <div class="usb-box">
+      <div class="usb-info">
+        <span>Pen-drive Detectado</span>
+        <span class="connected">Conectado</span>
+      </div>
+
+      <div class="bar">
+        <div class="fill"></div>
+      </div>
+
+      <p style="margin-top:10px;color:#9ca3af;">72% de espaço livre</p>
+    </div>
+
+    <div class="buttons">
+      <button class="blue">Selecionar ISO</button>
+      <button class="green">Criar Pen-drive Bootável</button>
+      <button class="red">Formatar USB</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Progresso da Instalação</h2>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Selecionar ISO</h3>
+        <span class="status done">Concluído</span>
+      </div>
+      <p>Imagem ISO carregada com sucesso.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Detectar Pen-drive</h3>
+        <span class="status done">Concluído</span>
+      </div>
+      <p>Dispositivo USB encontrado.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Criar Boot</h3>
+        <span class="status progress">Em andamento</span>
+      </div>
+      <p>Preparando arquivos de inicialização...</p>
+    </div>
+
+    <div class="step">
+      <div class="step-top">
+        <h3>Finalizar</h3>
+        <span class="status wait">Aguardando</span>
+      </div>
+      <p>Pronto para instalação do Windows.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>
+    <h3>Windows Installer Simulator</h3>
+    <p style="color:#9ca3af; margin-top:5px;">Projeto visual fictício para estudos de interface.</p>
+  </div>
+
+  <button>Iniciar Simulação</button>
+</div>
+
+  </div>
+</body>
+</html>
